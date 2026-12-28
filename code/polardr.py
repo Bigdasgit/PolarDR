@@ -769,8 +769,10 @@ for ep in range(args.epochs):
 
                 orthloss += 1 * (user_orthloss + item_orthloss)
 
-                user_embedding_output = model.forward_fusion(user_pre_emb, user_post_pos, user_post_neg, select='user_update')
-                item_embedding_output = model.forward_fusion(item_pre_emb, item_post_pos, item_post_neg, select='item_update')
+                user_embedding_output = model.forward_fusion(user_pre_emb, user_post_pos, user_post_neg, select='user_update',
+                                                             positive_weight=args.positive_fusion_weight, negative_weight=args.negative_fusion_weight)
+                item_embedding_output = model.forward_fusion(item_pre_emb, item_post_pos, item_post_neg, select='item_update',
+                                                             positive_weight=args.positive_fusion_weight, negative_weight=args.negative_fusion_weight)
                 
                 
                 user_embeddings = user_embeddings.index_copy(0, tbatch_userids, user_embedding_output)
