@@ -4,12 +4,8 @@ import torch.nn as nn
 
 class CommonTransitionMixin:
 
-    def forward_fusion(self, pre_embedding, pos_embedding, neg_embedding, select,
-                       positive_weight=1.0, negative_weight=1.0):
-        if positive_weight == 1.0 and negative_weight == 1.0:
-            output = pre_embedding + pos_embedding - neg_embedding
-        else:
-            output = pre_embedding + positive_weight * pos_embedding - negative_weight * neg_embedding
+    def forward_fusion(self, pre_embedding, pos_embedding, neg_embedding, select):
+        output = pre_embedding + pos_embedding - neg_embedding
 
         return output
 
