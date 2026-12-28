@@ -79,6 +79,8 @@ parser.add_argument('--num_path_i_sample', type=int, default=100, help='number o
 
 # LOSS weight argument
 parser.add_argument('--orth_loss_weight', type=float, default=0.001, help='Weight coefficient for orthogonality loss',)
+parser.add_argument('--positive_fusion_weight', type=float, default=1.0, help='Positive polarity fusion weight')
+parser.add_argument('--negative_fusion_weight', type=float, default=1.0, help='Negative polarity fusion weight')
 
 args = parser.parse_args()
 
@@ -767,8 +769,10 @@ for ep in range(args.epochs):
 
                 orthloss += 1 * (user_orthloss + item_orthloss)
 
-                user_embedding_output = model.forward_fusion(user_pre_emb, user_post_pos, user_post_neg, select='user_update')
-                item_embedding_output = model.forward_fusion(item_pre_emb, item_post_pos, item_post_neg, select='item_update')
+                user_embedding_output = model.forward_fusion(user_pre_emb, user_post_pos, user_post_neg, select='user_update',
+                                                             positive_weight=args.positive_fusion_weight, negative_weight=args.negative_fusion_weight)
+                item_embedding_output = model.forward_fusion(item_pre_emb, item_post_pos, item_post_neg, select='item_update',
+                                                             positive_weight=args.positive_fusion_weight, negative_weight=args.negative_fusion_weight)
                 
                 
                 user_embeddings = user_embeddings.index_copy(0, tbatch_userids, user_embedding_output)
