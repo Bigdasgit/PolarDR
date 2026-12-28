@@ -79,6 +79,8 @@ parser.add_argument('--num_path_i_sample', type=int, default=100, help='number o
 
 # LOSS weight argument
 parser.add_argument('--orth_loss_weight', type=float, default=0.001, help='Weight coefficient for orthogonality loss',)
+parser.add_argument('--positive_fusion_weight', type=float, default=1.0, help='Positive polarity fusion weight')
+parser.add_argument('--negative_fusion_weight', type=float, default=1.0, help='Negative polarity fusion weight')
 
 args = parser.parse_args()
 
