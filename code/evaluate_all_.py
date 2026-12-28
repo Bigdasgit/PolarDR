@@ -344,8 +344,12 @@ def eval_one_epoch(args, model, optimizer, MSELoss, user_sequence_id, item_seque
         item_post_pos = item_post_emb[:, :args.embedding_dim]
         item_post_neg = item_post_emb[:, args.embedding_dim:]
 
-        user_embedding_output = model.forward_fusion(user_pre_emb, user_post_pos, user_post_neg, select='user_update')
-        item_embedding_output = model.forward_fusion(item_pre_emb, item_post_pos, item_post_neg, select='item_update')
+        user_embedding_output = model.forward_fusion(user_pre_emb, user_post_pos, user_post_neg, select='user_update',
+                                                     positive_weight=getattr(args, 'positive_fusion_weight', 1.0),
+                                                     negative_weight=getattr(args, 'negative_fusion_weight', 1.0))
+        item_embedding_output = model.forward_fusion(item_pre_emb, item_post_pos, item_post_neg, select='item_update',
+                                                     positive_weight=getattr(args, 'positive_fusion_weight', 1.0),
+                                                     negative_weight=getattr(args, 'negative_fusion_weight', 1.0))
                 
         # SAVE EMBEDDINGS
         item_embeddings[itemid,:] = item_embedding_output.squeeze(0) 
